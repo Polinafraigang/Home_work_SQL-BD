@@ -1,0 +1,55 @@
+-- Таблица жанров
+CREATE TABLE Genres (
+    genre_id INT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL
+);
+
+-- Таблица исполнителей
+CREATE TABLE Artists (
+    artist_id INT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL
+);
+
+-- Таблица альбомов
+CREATE TABLE Albums (
+    album_id INT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    year_release INTEGER
+);
+
+-- Таблица треков
+CREATE TABLE Tracks (
+    track_id INT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    duration TIME,
+    album_id INT,
+    FOREIGN KEY (album_id) REFERENCES Albums(album_id)
+);
+
+-- Таблица сборников
+CREATE TABLE Compilations (
+    compilation_id INT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    year_release INTEGER
+);
+
+-- Связующая таблица: исполнители и жанры
+CREATE TABLE Artist_Genres (
+    artist_id INTEGER REFERENCES Artists(artist_id),
+    genre_id INTEGER REFERENCES Genres(genre_id),
+    constraint ag primary key (artist_id, genre_id)
+);
+
+-- Связующая таблица: исполнители и альбомы
+CREATE TABLE Artist_Albums (
+    artist_id INTEGER REFERENCES Artists(artist_id),
+    album_id INTEGER REFERENCES Albums(album_id),
+    constraint aa primary key (artist_id, album_id)
+);
+
+-- Связующая таблица: сборники и треки
+CREATE TABLE Compilation_Tracks (
+    compilation_id INTEGER REFERENCES Compilations(compilation_id),
+    track_id INTEGER REFERENCES Tracks(track_id),
+    constraint ct primary key (compilation_id, track_id)
+);
